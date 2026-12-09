@@ -1,0 +1,19 @@
+name: Rename file
+on:
+  push:
+    paths:
+      - .github/workflows/rename.yml
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename file
+        run: |
+          git mv anniversary-website.html index.html
+          git config user.name "SHO101234"
+          git config user.email "SHO101234@users.noreply.github.com"
+          git commit -m "Rename anniversary-website.html to index.html"
+          git push
